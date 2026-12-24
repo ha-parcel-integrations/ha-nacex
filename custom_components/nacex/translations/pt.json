@@ -1,0 +1,170 @@
+{
+  "title": "NACEX",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configurar NACEX",
+        "description": "O seguimento da NACEX não precisa de conta nem de código postal: o hub é criado de imediato. Adicione envios depois nas opções da integração ou com o serviço `nacex.track_parcel`."
+      }
+    },
+    "abort": {
+      "already_configured": "A NACEX já está configurada."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opções de NACEX",
+        "menu_options": {
+          "parcels": "Encomendas",
+          "settings": "Definições"
+        },
+        "sections": {
+          "parcels": {
+            "name": "Encomendas",
+            "data": {
+              "add": "Adicionar uma encomenda",
+              "remove": "Remover encomendas"
+            },
+            "data_description": {
+              "add": "Introduza a agência e o número de guia de um envio NACEX como AGÊNCIA/GUIA, por exemplo 0833/12345678. Encontra ambos na etiqueta ou no e-mail de notificação."
+            }
+          },
+          "delivered": {
+            "name": "Encomendas entregues",
+            "data": {
+              "delivered_filter_type": "Filtrar por",
+              "delivered_filter_amount": "Quantidade"
+            },
+            "data_description": {
+              "delivered_filter_type": "Mostrar encomendas entregues dos últimos X dias, ou limitar às X mais recentes.",
+              "delivered_filter_amount": "Número de dias ou de encomendas a mostrar."
+            }
+          },
+          "history": {
+            "name": "Histórico da encomenda",
+            "data": {
+              "include_history": "Incluir histórico de estados"
+            },
+            "data_description": {
+              "include_history": "Adiciona um atributo de histórico por encomenda com cada atualização de estado (data/hora, estado, texto original). Desativado por predefinição."
+            }
+          }
+        }
+      },
+      "parcels": {
+        "title": "Gerir encomendas",
+        "data": {
+          "tracking_codes": "Envios (agência/guia)"
+        }
+      },
+      "settings": {
+        "title": "Definições",
+        "data": {
+          "delivered_filter_type": "Encomendas entregues: filtrar por",
+          "delivered_filter_amount": "Encomendas entregues: quantidade",
+          "include_history": "Incluir histórico de estados"
+        }
+      }
+    },
+    "error": {
+      "invalid_tracking_code": "Introduza a agência e o número de guia como AGÊNCIA/GUIA, por exemplo 0833/12345678.",
+      "already_tracked": "Essa encomenda já está a ser seguida."
+    }
+  },
+  "selector": {
+    "delivered_filter_type": {
+      "options": {
+        "days": "Dias",
+        "parcels": "Número de encomendas"
+      }
+    }
+  },
+  "services": {
+    "track_parcel": {
+      "name": "Seguir encomenda",
+      "description": "Começa a seguir um envio pelo código de seguimento NACEX.",
+      "fields": {
+        "tracking_code": {
+          "name": "Código de rastreio",
+          "description": "O envio como AGÊNCIA/GUIA, por exemplo 0833/12345678."
+        },
+        "contents": {
+          "name": "Conteúdo",
+          "description": "O que está na encomenda, nas suas próprias palavras. Chamar novamente para uma encomenda acompanhada substitui o conteúdo; um texto vazio apaga-o."
+        }
+      }
+    },
+    "untrack_parcel": {
+      "name": "Deixar de seguir encomenda",
+      "description": "Deixa de seguir uma encomenda pelo seu código de rastreio NACEX.",
+      "fields": {
+        "tracking_code": {
+          "name": "Código de rastreio",
+          "description": "O envio como AGÊNCIA/GUIA a deixar de seguir."
+        }
+      }
+    },
+    "update_contents": {
+      "name": "Atualizar o conteúdo da encomenda",
+      "description": "Defina o que está numa encomenda, nas suas próprias palavras, para um código de seguimento. Um texto vazio apaga o conteúdo.",
+      "fields": {
+        "tracking_code": {
+          "name": "Código de rastreio",
+          "description": "O envio como AGÊNCIA/GUIA, por exemplo 0833/12345678."
+        },
+        "contents": {
+          "name": "Conteúdo",
+          "description": "O que está na encomenda, nas suas próprias palavras. Um texto vazio apaga-o."
+        }
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "parcel_registered": "Uma encomenda foi registada",
+      "parcel_status_changed": "O estado de uma encomenda mudou",
+      "parcel_delivered": "Uma encomenda foi entregue",
+      "parcel_delivery_time_changed": "A hora de entrega prevista de uma encomenda mudou"
+    }
+  },
+  "entity": {
+    "button": {
+      "refresh": {
+        "name": "Atualizar"
+      }
+    },
+    "calendar": {
+      "deliveries": {
+        "name": "Entregas"
+      }
+    },
+    "sensor": {
+      "incoming_parcels": {
+        "name": "Encomendas recebidas",
+        "unit_of_measurement": "encomendas"
+      },
+      "next_delivery": {
+        "name": "Próxima entrega"
+      },
+      "en_route_to_pickup_point": {
+        "name": "A caminho do ponto de recolha",
+        "unit_of_measurement": "encomendas"
+      },
+      "awaiting_pickup": {
+        "name": "Pronta para recolha",
+        "unit_of_measurement": "encomendas"
+      },
+      "delivered_parcels": {
+        "name": "Encomendas entregues",
+        "unit_of_measurement": "encomendas"
+      },
+      "last_update": {
+        "name": "Última atualização com sucesso"
+      },
+      "parcel": {
+        "name": "Encomenda {barcode}"
+      }
+    }
+  }
+}
